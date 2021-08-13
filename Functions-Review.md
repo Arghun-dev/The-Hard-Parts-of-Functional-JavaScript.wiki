@@ -35,3 +35,62 @@ the first thing inside local memory we have `parameter` => and it's important to
 array => parameter
 
 [1,2,3] => argument
+
+
+
+
+# The Problem - Repetitive Functions
+
+another functions example like `copyArrayAndDivideBy2`, `copyArrayAndAdd3`, ... 
+
+Every one of these functions is almost exactly the same. what's the only thing that's changing Arghun? each time between these different functions? Every one of them taking an input array, create a new output array. Loop through the input array to each element, do something different.
+
+**First principle of functions, but also functional programming => `DRY` => save it once, do it again and again**
+
+How? 
+
+if I made my multiplyBy2 function general by leaving a placeholder, so when I ran it, it could take it any number to be multiplyBy2 => we can pass in `additional argument which would be some functionality`
+
+**in JavaScript I can't pass `/2` or `*2` as an argument**
+
+**in JavaScript the only way I can bundle up code to be used later on, to be inserted into another function is to store it in a `Function`**
+
+We can generalize our function so that we can paa in our specific instruction only when we run the `copyArrayAndManipulate` function!
+
+```js
+const copyArrayAndManipulate = (array, instructions) => {
+  const output = [];
+  for (let i = 0; i < array.length; i++) {
+    output.push(instructions(array[i]));
+  }
+  return output;
+}
+
+const multiplyBy2 = (input) => input * 2;
+
+const result = copyArrayAndManipulate([1,2,3], multiplyBy2);
+```
+
+what are we doing here?
+
+1. first we're declaring `copyArrayAndManipulate` => `copyArrayAndManipulate: fn()` => so we save this function in our memory
+
+2. we're gonna create a label `multiplyBy2` and assing it to a function
+
+3. declare a `constant result` => and we then need ti go and do some work, which is go and invoke, and run the function
+
+`result = copyArrayAndManipulate([1,2,3], multiplyBy2)`
+
+And we're gonna create, in order to run the `copyArrayAndManipulate` code => `a brand new local execution context` with it's own little `local memory`.
+
+and inside that `local memory`
+
+1. the `paramater array` will be assigned the value, which is our `argument` => `[1,2,3]` 
+
+2. the `parameter` (`our placeholder`) => `instructions` is gonna filled in with `argument` of the `Function definition` of `nultiplyBy2`, wherever you see instructions inside of here, know that it is neing filled in with the `code` of `multiplyBy2`, meaning you literally going to throw away the word `instructions` and `multiplyBy2` is going to go in there.
+
+`instructions: multiplyBy2()`
+
+3. then we declare the `output` and we assing it to an empty array and inside that we decalre another function called `multiplyBy2` and it's going to go to the top of `call stack` and every time it's calling the function inside body loop, it's going to create a brand new `execution context` and function calls `returns`, it's going to be deleted and so on...  
+
+**It's beneficial for your undestanding to say, return not output, because that gives you the false impression that it's returning. when I hear output, I'm at least thinking it's label plus the value, it might even be in my head the names of the label, and it definitly doesn't return the label, It doesn't even return the label plus the value, it just uses the referenced output here to evaluate that into a value. And that's what gets returned out.**
