@@ -13,3 +13,17 @@ Instead, We have a `store` of `functions` that all arrays as soon as they're sav
 when we use .push or any other on arrays. JavaScript looks at the object bit, there ain't no push methods stored on it, => JavaScript doesn't give up => it looks at a `hidden property` called `_proto_` which is a `link` to this `shared object` that all `arrays` have access to. known as `array.prototype` which is just the label for this object in JavaScript. we could go console.log(array.prototype) and see this all methods we have access to.
 
 And that means that when we run `push`, JavaScript is gonna have to use it's amazing, I think it's probably most well, top three best feratures. It's prototypal nature,
+
+# Chaining Array methods
+
+And we can `chain` these higher order functions (HOF) - pass the output of one as the input of the next.
+
+```js
+const array = [1,2,3,4,5,6];
+const greaterThan2 = num => num > 2;
+const add = (a, b) => a + b;
+
+const sumOfGreaterThan2 = array.filter(greaterThan2).reduce(add, 0);
+```
+
+**The output of each higher order functions (HOF), where it's an array, has access to all the HOHd (map, filter, reducer) through the prototype chain**
