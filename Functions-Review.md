@@ -94,3 +94,31 @@ and inside that `local memory`
 3. then we declare the `output` and we assing it to an empty array and inside that we decalre another function called `multiplyBy2` and it's going to go to the top of `call stack` and every time it's calling the function inside body loop, it's going to create a brand new `execution context` and function calls `returns`, it's going to be deleted and so on...  
 
 **It's beneficial for your undestanding to say, return not output, because that gives you the false impression that it's returning. when I hear output, I'm at least thinking it's label plus the value, it might even be in my head the names of the label, and it definitly doesn't return the label, It doesn't even return the label plus the value, it just uses the referenced output here to evaluate that into a value. And that's what gets returned out.**
+
+# Higher-Order Functions Review
+
+How was this possible?
+
+in JavaScript functions are what's called `first-calss` objects.
+
+Functions in JavaScript = first class objects
+
+They can co-exist with and can be treated like any other javascript objects
+
+I know if i create an object like `Obj = {}` I can pass that into my function.
+
+Based on prototypal nature of JavaScript, it's gonna have some great features, functions are just `objects`, that means they can be treated as fully `first-class`, have all the features of objects. including being able to be passed as inputs into other functions. that enables our functions to become reusable with different specifics of what they're gonna do. our `copyAndManipulate` can work on any specific code and what it's gonna do to each element of the array. One is going to manipulate an element of the array to do. **It means functions can be returned out of other functions. that enables us to do some really profound things like function decoration, currying, partial application**
+
+in the previous example: `copyArrayAndManipulate` is out `Higher Order Function` and `multiplyBy2` is out little babe `callback function`.
+
+The outer function that takes in the function is our **higher order function**.
+
+It is a core component of functional programming, and that's what it is. A function that we can leave a little blank on in order that when we run it, we specify exactly what it's gonna do. Any function that also returns out a function that's also a higher order function.
+
+**Higher order functions**
+
+- `Easier to add features`: we don't need to build a brand new `copyArrayAndAdd3` function - just use `copyArrayManipulate` with the input of `add3`. Higher order functions keep our code `DRY`.
+
+- `More readable`: `copyArrayManipulate(multiplyBy2)` - I know what this is doing more readily than the for loop style.
+
+- `Easier to debug`: As long as we understand what's happening under-the-hood.
