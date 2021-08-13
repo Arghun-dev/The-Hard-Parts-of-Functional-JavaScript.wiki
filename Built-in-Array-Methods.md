@@ -26,4 +26,4 @@ const add = (a, b) => a + b;
 const sumOfGreaterThan2 = array.filter(greaterThan2).reduce(add, 0);
 ```
 
-**The output of each higher order functions (HOF), where it's an array, has access to all the HOHd (map, filter, reducer) through the prototype chain**
+**The output of each higher order functions (HOF), where it's an array, has access to all the HOFs (map, filter, reducer) through the prototype chain**
