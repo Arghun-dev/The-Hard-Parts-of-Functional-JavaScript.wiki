@@ -104,3 +104,27 @@ console.log('Me first');
 when we see normal JavaScript code, if the line says do the code, I do it right then.
 
 But Asynchronous say, oh no no no no. JavaScript is gonna handle when that functionality comes back in, and it's gonna be out of order, when you trigger => the browser feature starts to work and when that background work is done, the functionality inside of .then is going to work.
+
+
+## But if our network request fails
+
+`Promise` object has another property called `onrejection` empty array which will be automatically run any function we pass to it if our network request fails. => it has a javascript built in method called **.catch**
+
+
+## We have rules for the execution of our asynchronously delayed code
+
+Hold promise-deferred functions in a microtask queue and callback function in a task queue (Callback queue) when the Web Browser Feature (API) finishes
+
+Add the function to the Call stack (i.e. run the function) when:
+
+- Call stack is empty & all global code run (Have the event Loop check this condition)
+
+Prioritize functions in the microtask queue over the Callback queue.
+
+## Promises, Web APIs, the Callback & Microtask Queues and Event loop enable:
+
+**Non-blocking applications:** This means we don't have to wait in the single thread and don't block further code from running
+
+**However long it takes:** We cannot predict when our Browser feature's work will finish so we let JS handle automatically running the function on its completion
+
+**Web applications:** Asynchronous JavaScript is the backbone of the modern web letting us build fast `non-blocking` applications. 
